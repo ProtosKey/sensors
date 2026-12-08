@@ -63,9 +63,6 @@ QtObject {
     function capitalize(text) {
         return text ? text.charAt(0).toUpperCase() + text.slice(1) : ""
     }
-    function gibibytes(mib) {
-        return num(mib / 1024, 1)
-    }
     function ratio(used, total) {
         return (total > 0) ? Math.min(1, used / total) : 0
     }

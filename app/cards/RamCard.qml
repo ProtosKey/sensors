@@ -11,7 +11,7 @@ Card {
     Line {
         iconPath: Theme.iconRam
         label: "RAM"
-        value: Theme.gibibytes(ramCard.ram.used) + " / " + Theme.gibibytes(ramCard.ram.total) + " GiB"
+        value: Theme.num(ramCard.ram.used) + " / " + Theme.num(ramCard.ram.total) + " MiB"
     }
     Bar {
         fraction: Theme.ratio(ramCard.ram.used, ramCard.ram.total)
