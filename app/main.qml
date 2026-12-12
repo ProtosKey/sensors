@@ -24,6 +24,19 @@ Window {
         }
     }
 
+    function syncHeight() {
+        if (Math.abs(height - background.height) > 1) {
+            height = Qt.binding(function() { return background.height })
+        }
+    }
+
+    onHeightChanged: syncHeight()
+
+    Connections {
+        target: background
+        function onHeightChanged() { root.syncHeight() }
+    }
+
     readonly property bool windowActive: visible && visibility !== Window.Minimized
 
     Shortcut {
